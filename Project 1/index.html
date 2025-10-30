@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manos Aliadas - Di No al Bullying</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,.03) 2px,
+                rgba(0,0,0,.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .hero-image-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .hero-image {
+            width: 550px;
+            height: auto;
+            filter: grayscale(100%) contrast(1.2);
+            animation: floatImage 6s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .title-container {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            color: #e74c3c;
+            letter-spacing: 0.05em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .stat-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.03);
+            padding: 2.5rem;
+            border-left: 4px solid #e74c3c;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateX(10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            line-height: 1.4;
+        }
+
+        .testimony-section {
+            margin: 6rem 0;
+            background: rgba(231, 76, 60, 0.05);
+            padding: 4rem 2rem;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .testimony-image-wrapper {
+            text-align: center;
+            margin: 3rem auto;
+            position: relative;
+        }
+
+        .testimony-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 10px 40px rgba(231, 76, 60, 0.3);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .testimony-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(231, 76, 60, 0.5);
+            border-color: #c0392b;
+        }
+
+        .image-caption {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: #e74c3c;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .testimony {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: #d0d0d0;
+            border-left: 3px solid #e74c3c;
+            padding-left: 2rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin: 4rem 0 2rem 0;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .resource-card {
+            background: rgba(255,255,255,0.02);
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .resource-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .resource-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .resource-list li {
+            padding: 0.7rem 0;
+            color: #b0b0b0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .contact-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.1em;
+            margin: 1rem 0;
+        }
+
+        .contact-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-top: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .interactive-message {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #e74c3c;
+            color: #fff;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .interactive-message:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(231, 76, 60, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid #e74c3c;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #d0d0d0;
+            margin-bottom: 2rem;
+        }
+
+        .close-modal {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .stat-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimony {
+                font-size: 1.1rem;
+                padding-left: 1rem;
+            }
+            
+            .interactive-message {
+                bottom: 1rem;
+                right: 1rem;
+                font-size: 0.9rem;
+                padding: 0.8rem 1.2rem;
+            }
+
+            .hero-image {
+                width: 90%;
+                max-width: 400px;
+            }
+
+            .testimony-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-image-container">
+            <img src="Acoso.jpeg" alt="Stop Bullying" class="hero-image">
+        </div>
+        <div class="title-container">
+            <h1 class="main-title">Manos<br>Aliadas</h1>
+            <p class="subtitle">Di No al Bullying</p>
+        </div>
+        <div class="scroll-indicator">↓ Desliza para conocer más</div>
+    </section>
+
+    <div class="content">
+        <h2 class="section-title">La Realidad en Números</h2>
+        <div class="stat-section">
+            <div class="stat-card">
+                <div class="stat-number">7/10</div>
+                <div class="stat-label">estudiantes han presenciado acoso escolar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1/3</div>
+                <div class="stat-label">víctimas nunca reportan el acoso</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">160K</div>
+                <div class="stat-label">estudiantes faltan a clases cada día por miedo</div>
+            </div>
+        </div>
+
+        <div class="testimony-section">
+            <h2 class="section-title">Voces que Importan</h2>
+            
+            <div class="testimony-image-wrapper">
+                <img src="Acoso.jpeg" alt="Detengamos el Acoso" class="testimony-image">
+                <div class="image-caption">Juntos Contra el Acoso</div>
+            </div>
+            
+            <div class="testimony">
+                "Cada día era una batalla. No por las materias, sino por sobrevivir al recreo. El silencio duele más que las palabras."
+            </div>
+            <div class="testimony">
+                "Cuando encontré a alguien que me escuchó, todo cambió. No estaba solo. Nunca lo estuve."
+            </div>
+        </div>
+
+        <h2 class="section-title">Recursos y Apoyo</h2>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-title">Asociaciones que Ayudan</div>
+                <ul class="resource-list">
+                    <li>Organización de las Naciones Unidas</li>
+                    <li>Confederación de Adolescentes</li>
+                    <li>Secretaría de Educación Pública</li>
+                </ul>
+            </div>
+            <div class="resource-card">
+                <div class="resource-title">Redes Sociales</div>
+                <ul class="resource-list">
+                    <li>Instagram: @manos_aliadas_ninos</li>
+                    <li>Facebook: asociacion/de-manos-aliadas</li>
+                    <li>TikTok: @manos_aliadas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2 class="contact-title">¿Necesitas Ayuda Ahora?</h2>
+            <div class="contact-number">(55) 123-456-789</div>
+            <p class="contact-subtitle">Disponible las 24 horas. Tu llamada es confidencial.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">Chatear por WhatsApp</a>
+                <a href="#" class="social-link">Enviar Mensaje</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="interactive-message" onclick="openModal()">
+        Comparte tu Historia
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Tu Voz Importa</h3>
+            <p class="modal-text">
+                Cada historia compartida es un paso hacia el cambio. No estás solo en esto. 
+                Miles de personas han pasado por lo mismo y han encontrado la fuerza para seguir adelante.
+                <br><br>
+                Si estás sufriendo acoso o conoces a alguien que lo está viviendo, 
+                habla con alguien de confianza o llama a nuestra línea de ayuda.
+            </p>
+            <button class="close-modal" onclick="closeModal()">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'translateX(10px) scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = 'translateX(10px)';
+                }, 200);
+            });
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
